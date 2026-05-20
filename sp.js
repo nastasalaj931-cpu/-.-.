@@ -26,7 +26,7 @@ poolConnect.then(() => {
 app.get('/athletes', async (req, res) => {
     try {
         await poolConnect;
-        let result = await pool.request().query('SELECT * FROM Athletes');
+        let result = await pool.request().query('SELECT * FROM Athletes where athlete_id in (2, 3, 10)');
         res.json(result.recordset);
     } catch (err) {
         res.status(500).send("Помилка БД: " + err.message);
